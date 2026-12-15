@@ -1,0 +1,58 @@
+---
+// Project cover: shows the real cover image when one exists,
+// otherwise a typographic cover (number, name, domain on the project's colour).
+interface Props {
+  project: any;
+  size?: 'large' | 'medium';
+}
+const { project: p, size = 'large' } = Astro.props;
+const tone = p.ink === 'light' ? 'on-dark' : 'on-light';
+---
+{p.cover ? (
+  <div class={`cover cover-${size} has-image`} style={`background:${p.tint}`}>
+    <img src={p.cover} alt={`${p.name}: cover image`} loading="lazy" decoding="async" />
+  </div>
+) : (
+  <div class={`cover cover-${size} ${tone}`} style={`background:${p.tint}`} aria-hidden="true">
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <div class="top"><span class="label">{p.number} · {p.domain}</span><span class="label">Visuals coming soon</span></div>
+    <span class="big">{p.name}</span>
+    <span class="label">{p.type}</span>
+  </div>
+)}
+
+<style>
+  .cover {
+    position: relative; isolation: isolate;
+    border-radius: var(--r-md); overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 36px;
+    transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+  }
+  .cover > * { position: relative; z-index: 1; }
+  .on-light { color: #1f1e1c; }
+  .on-light .label { color: rgba(31, 30, 28, 0.78); }
+  .on-dark { color: #fff; }
+  .on-dark .label { color: rgba(255, 255, 255, 0.82); }
+
+  /* Two soft shapes for depth. They drift slightly on hover. */
+  .cover > .shape { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; transition: transform 600ms var(--ease); }
+  .s1 { width: 46%; aspect-ratio: 1; right: -8%; top: -22%; background: rgba(255, 255, 255, 0.22); }
+  .s2 { width: 22%; aspect-ratio: 1; right: 22%; bottom: -12%; border: 2px solid rgba(255, 255, 255, 0.35); }
+  .on-dark .s1 { background: rgba(255, 255, 255, 0.08); }
+  .on-dark .s2 { border-color: rgba(255, 255, 255, 0.22); }
+
+  .cover-large { aspect-ratio: 2 / 1; }
+  .cover-medium { aspect-ratio: 16 / 9; }
+  .top { display: flex; justify-content: space-between; gap: var(--s4); }
+  .big { font-family: var(--serif); font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -0.02em; max-width: 80%; }
+  .has-image { padding: 0; }
+  .has-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+  @media (max-width: 639px) {
+    .cover { padding: 20px; }
+    .cover-large { aspect-ratio: 4 / 3; }
+    .top .label:last-child { display: none; }
+    .big { max-width: 100%; }
+  }
+</style>

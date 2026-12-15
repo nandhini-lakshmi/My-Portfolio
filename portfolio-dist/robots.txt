@@ -1,0 +1,4 @@
+# Preview mode: ask search engines not to index this site.
+# Delete this file (and set hideFromSearch: false in src/data/site.js) when launching publicly.
+User-agent: *
+Disallow: /

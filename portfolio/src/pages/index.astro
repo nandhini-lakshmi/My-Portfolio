@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { site, hero, strip } from '../data/site.js';
+import { projects, featuredProjects } from '../data/projects.js';
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero" data-trail>
+    <div class="wrap">
+      <div class="who">
+        {site.photo
+          ? <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="72" height="72" />
+          : <div class="photo placeholder" aria-hidden="true"><span>Photo</span></div>}
+        <span class="label">{site.role}</span>
+      </div>
+      <h1 class="h-hero">{hero.headline}</h1>
+      <p class="lead measure intro">{hero.lead}</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        {site.resume
+          ? <a class="btn btn-secondary" href={site.resume} target="_blank" rel="noopener">Resume</a>
+          : <span class="btn btn-secondary" aria-disabled="true">Resume (soon)</span>}
+      </div>
+    </div>
+  </section>
+
+  <!-- Moving strip of short, true facts. Pauses on hover; still for reduced motion. -->
+  <div class="strip" aria-label={strip.join(', ')}>
+    <div class="track" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div class="set">
+          {strip.map((t, n) => (<><span>{t}</span><span class={`mark m${n % 4}`}></span></>))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Selected works (the 4 featured projects) -->
+  <section id="work" class="section" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="featured-title" class="h-section">Selected works</h2>
+        <span class="label">{featuredProjects.length} projects</span>
+      </div>
+      {featuredProjects.map((p) => <FeaturedProject project={p} />)}
+    </div>
+  </section>
+
+  <!-- All projects -->
+  <section id="all-projects" class="section" aria-labelledby="all-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="all-title" class="h-section">All projects</h2>
+        <span class="label">{projects.length} projects</span>
+      </div>
+      <ul class="reveal">
+        {projects.map((p) => <ProjectRow project={p} />)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: var(--s8) 0 var(--s9); overflow: hidden; }
+  .who { display: flex; align-items: center; gap: var(--s4); margin-bottom: 28px; }
+  .photo { width: 72px; height: 72px; border-radius: var(--r-md); object-fit: cover; }
+  .placeholder {
+    border: 1px dashed #b9b2a6; background: #efeae2;
+    display: flex; align-items: center; justify-content: center;
+    font: 400 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .h-hero { max-width: 900px; }
+  .intro { margin-top: 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: 36px; }
+  .strip { border-block: 1px solid var(--ink); background: var(--ink); color: #f6f3ee; overflow: hidden; }
+  .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .strip:hover .track { animation-play-state: paused; }
+  .set { display: flex; align-items: center; gap: 28px; padding: 16px 14px; }
+  .set span:not(.mark) { font: 500 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .mark { width: 12px; height: 12px; flex: none; }
+  .m0 { background: #F5C542; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .m1 { background: #F28C6B; border-radius: 50%; }
+  .m2 { background: #7C96F4; border-radius: 3px; transform: rotate(45deg); width: 10px; height: 10px; }
+  .m3 { background: #3CC1AE; border-radius: 50%; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (max-width: 639px) {
+    .hero { padding: var(--s6) 0 var(--s8); }
+    .photo { width: 56px; height: 56px; }
+  }
+</style>

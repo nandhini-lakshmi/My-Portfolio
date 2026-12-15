@@ -1,0 +1,47 @@
+---
+import { stateLabel } from '../data/projects.js';
+interface Props { project: any; }
+const { project: p } = Astro.props;
+---
+<li>
+  <a class="row" href={`/work/${p.slug}/`}>
+    <span class="dot" style={`background:${p.tint}`} aria-hidden="true"></span>
+    <span class="label num">{p.number}</span>
+    <span class="name">{p.name}</span>
+    <span class="d">{p.domain}</span>
+    <span class="d">{p.type}</span>
+    <span class="tagcell">
+      {p.featured
+        ? <span class="tag tag-accent">Featured</span>
+        : <span class="tag">{stateLabel[p.state] ?? 'Coming soon'}</span>}
+    </span>
+  </a>
+</li>
+
+<style>
+  .row {
+    display: grid; grid-template-columns: 28px 52px 1.6fr 1.1fr 1.4fr 120px;
+    gap: var(--s4); align-items: center;
+    padding: 18px var(--s2); margin: 0 calc(-1 * var(--s2));
+    border-bottom: 1px solid var(--rule); border-radius: var(--r-sm);
+    text-decoration: none; transition: background var(--t-fast) var(--ease);
+  }
+  .row:hover { background: color-mix(in srgb, var(--tint) 55%, transparent); }
+  .row:hover .name { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .dot { width: 20px; height: 20px; border-radius: 6px; }
+  .name { font-family: var(--serif); font-size: 26px; line-height: 1.25; }
+  .d { font-size: 15px; color: var(--ink-2); }
+  @media (max-width: 1023px) {
+    .row { grid-template-columns: 24px 1fr auto; gap: 4px var(--s3); }
+    .num { display: none; }
+    .name { grid-column: 2; }
+    .d { grid-column: 2; }
+    .d + .d { margin-top: -2px; }
+    .tagcell { grid-column: 3; grid-row: 1; }
+    .dot { grid-row: 1; align-self: center; }
+  }
+  @media (max-width: 639px) {
+    .name { font-size: 22px; }
+    .dot { width: 14px; height: 14px; }
+  }
+</style>

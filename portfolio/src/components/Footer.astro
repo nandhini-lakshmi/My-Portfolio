@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+  <div class="row">
+    <span>{site.name}</span>
+    <ul class="links">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      {site.resume && <li><a href={site.resume} target="_blank" rel="noopener">Resume</a></li>}
+      <li><a href="#main">Back to top ↑</a></li>
+    </ul>
+    <span class="label">© {year}</span>
+  </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--section); padding-bottom: var(--s7); }
+  .row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); flex-wrap: wrap;
+    border-top: 1px solid var(--ink); padding-top: var(--s5); font-size: 15px;
+  }
+  .links { display: flex; gap: var(--s5); flex-wrap: wrap; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>

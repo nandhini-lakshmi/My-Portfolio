@@ -1,0 +1,131 @@
+---
+// One template that generates a page for every project in src/data/projects.js.
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { projects } from '../../data/projects.js';
+import { site } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project: p } = Astro.props;
+const i = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(i + 1) % projects.length];
+
+const facts = [
+  ['Role', p.role],
+  ['Domain', p.domain],
+  ['Type', p.type],
+  ['Duration', p.duration],
+  ['Team', p.team],
+  ['Status', p.status],
+].filter(([, v]) => v);
+
+const button =
+  p.state === 'figma' && p.link ? { href: p.link, text: 'Open in Figma ↗', external: true }
+  : p.state === 'demo' && p.link ? { href: p.link, text: 'View demo ↗', external: true }
+  : null;
+---
+<Base title={`${p.name} · ${site.name}`} description={p.seoDescription || p.summary}>
+  <article class="wrap project">
+    <a class="label back" href="/#all-projects">← All projects</a>
+
+    <header class={`head ${p.ink === 'light' ? 'on-dark' : 'on-light'}`} style={`background:${p.tint}`}>
+      <span class="shape" aria-hidden="true"></span>
+      <p class="label">{p.number} · {p.domain}</p>
+      <h1 class="h-hero title">{p.name}</h1>
+      <p class="lead measure">{p.summary}</p>
+      {button && (
+        <a class="btn btn-primary cta" href={button.href} target={button.external ? '_blank' : undefined} rel={button.external ? 'noopener' : undefined}>{button.text}</a>
+      )}
+    </header>
+
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map(([k, v]) => (<div><dt class="label">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    )}
+
+    {p.notes.length > 0 && (
+      <div class="notes">
+        {p.notes.map((n) => <p>{n}</p>)}
+      </div>
+    )}
+
+    {p.cover && <div class="cover-wrap"><Cover project={p} size="medium" /></div>}
+
+    <div class="content">
+      <section aria-labelledby="overview-title">
+        <h2 id="overview-title" class="label">Overview</h2>
+        <div class="body prose">{p.overview.map((para) => <p>{para}</p>)}</div>
+      </section>
+
+      {p.contributions.length > 0 && (
+        <section aria-labelledby="work-title">
+          <h2 id="work-title" class="label">What I worked on</h2>
+          <ul class="contrib body">{p.contributions.map((c) => <li>{c}</li>)}</ul>
+        </section>
+      )}
+
+      {p.gallery.length > 0 ? (
+        <section aria-labelledby="screens-title">
+          <h2 id="screens-title" class="label">Screens</h2>
+          <div class="gallery">
+            {p.gallery.map((g) => <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />)}
+          </div>
+        </section>
+      ) : (
+        <p class="pending label">Screens and a fuller write-up are coming soon.</p>
+      )}
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <span class="label">Next project</span>
+      <a href={`/work/${next.slug}/`}>{next.name} →</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .project { padding-top: var(--s7); }
+  .back { text-decoration: none; display: inline-block; padding: 6px 0; }
+  .back:hover { color: var(--ink); }
+  .head { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--s6); padding: var(--s8) var(--s7); border-radius: var(--r-md); }
+  .head > :not(.shape) { position: relative; z-index: 1; }
+  .head .shape { position: absolute; z-index: 0; width: 420px; aspect-ratio: 1; right: -120px; top: -160px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+  .on-light { color: #1f1e1c; }
+  .on-light .label, .on-light .lead { color: rgba(31,30,28,0.8); }
+  .on-dark { color: #fff; }
+  .on-dark .label, .on-dark .lead { color: rgba(255,255,255,0.85); }
+  .on-dark .shape { background: rgba(255,255,255,0.08); }
+  @media (max-width: 639px) { .head { padding: var(--s6) var(--s5); } .head .shape { width: 240px; right: -90px; top: -90px; } }
+  .title { margin: 10px 0 var(--s5); }
+  .cta { margin-top: var(--s6); }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s5);
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    padding: var(--s5) 0; margin-top: var(--s7);
+  }
+  .facts dd { font-size: 15px; line-height: 1.5; margin-top: 4px; }
+
+  .notes { margin-top: var(--s5); display: grid; gap: var(--s3); }
+  .notes p { border: 1px dashed var(--rule); border-radius: var(--r-sm); padding: 14px 16px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+
+  .cover-wrap { margin-top: var(--s7); }
+
+  .content { max-width: 760px; margin-top: var(--s8); display: grid; gap: var(--s7); }
+  .content h2 { margin-bottom: var(--s3); }
+  .prose p + p { margin-top: var(--s4); }
+  .contrib { display: grid; gap: var(--s3); }
+  .contrib li { padding-left: 22px; position: relative; }
+  .contrib li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 10px; height: 1px; background: var(--ink); }
+  .gallery { display: grid; gap: var(--s5); }
+  .gallery img { border-radius: var(--r-md); border: 1px solid var(--rule); }
+  .pending { color: var(--muted); }
+
+  .next { margin-top: var(--s9); border-top: 1px solid var(--ink); padding-top: var(--s5); display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); flex-wrap: wrap; }
+  .next a { font-family: var(--serif); font-size: 30px; text-decoration: none; }
+  .next a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+</style>

@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, about, mentoring, approach, expertise, tools } from '../data/site.js';
+---
+<Base title={`About · ${site.name}`} description={`About ${site.name}, UI/UX designer: background, experience, skills and how I work.`}>
+  <div class="wrap about">
+    <p class="label">About</p>
+    <h1 class="h-hero">A bit about me</h1>
+
+    <!-- Background and philosophy -->
+    <div class="grid">
+      <div class="side">
+        {site.photo
+          ? <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="240" height="240" />
+          : <div class="photo placeholder" aria-hidden="true"><span>Photo</span></div>}
+      </div>
+      <div class="text">
+        {about.intro.map((p, i) => <p class={i === 0 ? 'lead' : 'body'}>{p}</p>)}
+        <h2 class="label">How I work</h2>
+        <p class="body">{about.howIWork}</p>
+        <h2 class="label">Outside project work</h2>
+        <p class="body">{about.beyond}</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <section class="section" aria-labelledby="exp-title">
+      <div class="section-head reveal">
+        <h2 id="exp-title" class="h-section">Experience</h2>
+      </div>
+      {about.timeline.length > 0 ? (
+        <ul class="timeline reveal">
+          {about.timeline.map((t, i) => (
+            <li>
+              <span class="label period"><span class={`dot d${i % 6}`} aria-hidden="true"></span>{t.period}</span>
+              <span class="tl-role">{t.role}</span>
+              <span class="body org">{t.org}{t.current && <span class="tag tag-accent now">Current</span>}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="label reveal">Experience details coming soon.</p>
+      )}
+    </section>
+
+    <!-- Skills & tools -->
+    <section class="section" aria-labelledby="skills-title">
+      <div class="section-head reveal">
+        <h2 id="skills-title" class="h-section">Skills and tools</h2>
+      </div>
+      <div class="groups reveal">
+        {expertise.map((g) => (
+          <div>
+            <h3 class="label">{g.group}</h3>
+            <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      {tools.length > 0 && (
+        <div class="tools reveal">
+          <h3 class="label">Tools I use</h3>
+          <ul class="chips">{tools.map((t, n) => <li class={`chip c${n % 6}`}>{t}</li>)}</ul>
+        </div>
+      )}
+    </section>
+
+    <!-- Design approach -->
+    <section class="section" aria-labelledby="approach-title">
+      <div class="section-head reveal">
+        <h2 id="approach-title" class="h-section">Design approach</h2>
+        <span class="label">How I usually work</span>
+      </div>
+      <ol class="steps reveal">
+        {approach.steps.map((s, i) => (
+          <li>
+            <span class="label">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p class="body">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="caption reveal">{approach.caption}</p>
+    </section>
+
+    <!-- Pointers -->
+    <section class="section reveal" aria-label="More">
+      <div class="more">
+        <div>
+          <p class="label">Mentorship</p>
+          <p class="body">{about.mentoringShort} {mentoring.count}</p>
+          <a class="link" href="/mentorship/">More about my mentoring →</a>
+        </div>
+        <div>
+          <p class="label">Next</p>
+          <div class="btns">
+            <a class="btn btn-primary" href="/#work">See my work</a>
+            {site.resume
+              ? <a class="btn btn-secondary" href={site.resume} target="_blank" rel="noopener">Resume</a>
+              : <span class="btn btn-secondary" aria-disabled="true">Resume (soon)</span>}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about { padding-top: var(--s8); }
+  .h-hero { margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s7); margin-top: var(--s8); }
+  .photo { width: 100%; max-width: 240px; aspect-ratio: 1; border-radius: var(--r-md); object-fit: cover; }
+  .placeholder {
+    border: 1px dashed #b9b2a6; background: #efeae2;
+    display: flex; align-items: center; justify-content: center;
+    font: 400 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+  }
+  .text { max-width: 720px; }
+  .text p + p { margin-top: var(--s4); }
+  .text h2 { margin: var(--s7) 0 var(--s3); }
+
+  .timeline li { display: grid; grid-template-columns: 180px 1fr 1fr; gap: var(--s4); align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .tl-role { font-family: var(--serif); font-size: 22px; }
+  .period { display: inline-flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .d0 { background: #F28C6B; } .d1 { background: #3B2A7A; } .d2 { background: #3CC1AE; }
+  .d3 { background: #F5C542; } .d4 { background: #7C96F4; } .d5 { background: #E86A97; }
+  .org { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s7); }
+  .groups h3 { margin-bottom: var(--s3); }
+  .groups li { font-family: var(--serif); font-size: 22px; line-height: 1.3; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .tools { margin-top: var(--s7); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s3); }
+  .chip { font-size: 15px; line-height: 1; padding: 10px 16px; border-radius: var(--r-pill); color: #1f1e1c; transition: transform var(--t-fast) var(--ease); }
+  .chip:hover { transform: translateY(-2px) rotate(-2deg); }
+  .c0 { background: #F28C6B; } .c1 { background: #F5C542; } .c2 { background: #7C96F4; }
+  .c3 { background: #E86A97; } .c4 { background: #3CC1AE; } .c5 { background: #C7A6F2; }
+
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s5); }
+  .steps li { border-top: 1px solid var(--rule); padding-top: var(--s4); }
+  .steps h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; margin: 10px 0 6px; }
+  .steps .body { font-size: 15px; line-height: 1.6; }
+  .caption { margin-top: var(--s6); color: var(--muted); font-size: 15px; max-width: 680px; }
+
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); border-top: 1px solid var(--ink); padding-top: var(--s5); }
+  .more .label { margin-bottom: var(--s3); }
+  .more .body { margin-bottom: var(--s3); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  @media (max-width: 1023px) {
+    .grid { grid-template-columns: 1fr; } .photo { max-width: 160px; }
+    .groups { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .more { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 639px) {
+    .groups { grid-template-columns: 1fr; gap: var(--s6); }
+    .steps { grid-template-columns: 1fr 1fr; gap: var(--s4); }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

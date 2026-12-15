@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, mentoring } from '../data/site.js';
+---
+<Base title={`Mentorship · ${site.name}`} description={`UI/UX mentoring by ${site.name} for college students and career switchers.`}>
+  <div class="wrap page">
+    <p class="label">Mentorship</p>
+    <h1 class="h-hero">Mentoring and knowledge sharing</h1>
+
+    <div class="mentor">
+      <div>
+        <p class="lead">{mentoring.intro}</p>
+        <p class="label count">{mentoring.count}</p>
+      </div>
+      <div>
+        <h2 class="label">Who I mentor</h2>
+        <div class="aud">
+          {mentoring.audiences.map((a) => (
+            <div><h3>{a.title}</h3><p class="body">{a.text}</p></div>
+          ))}
+        </div>
+        <h2 class="label how">How I approach it</h2>
+        <p class="body">{mentoring.approach}</p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="areas-title">
+      <div class="section-head reveal">
+        <h2 id="areas-title" class="h-section">What I mentor</h2>
+      </div>
+      <ul class="areas reveal">
+        {mentoring.areas.map((a, i) => (
+          <li>
+            <span class="label">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{a.title}</h3>
+            <p class="body">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section reveal" aria-label="Get in touch">
+      <div class="cta">
+        <p class="lead">Looking for a mentor? I’d be glad to hear from you.</p>
+        <a class="btn btn-primary" href="/contact/">Get in touch</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: var(--s8); }
+  .h-hero { margin-top: 10px; max-width: 900px; }
+  .mentor { display: grid; grid-template-columns: 6fr 6fr; gap: var(--s7); margin-top: var(--s8); }
+  .count { margin-top: var(--s5); color: var(--accent); }
+  .mentor h2 { margin-bottom: var(--s3); }
+  .how { margin-top: var(--s6); }
+  .aud { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+  .aud h3, .areas h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
+  .aud .body, .areas .body { font-size: 15px; line-height: 1.6; }
+  .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
+  .areas li { background: #efeae2; border-radius: var(--r-md); padding: var(--s5); }
+  .areas .label { display: block; margin-bottom: var(--s3); }
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: var(--s5); }
+  @media (max-width: 1023px) { .mentor { grid-template-columns: 1fr; } .areas { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 639px) { .aud, .areas { grid-template-columns: 1fr; } }
+</style>

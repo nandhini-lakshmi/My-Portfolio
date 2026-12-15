@@ -1,0 +1,130 @@
+---
+// Shared page frame: <head> (title, description, fonts), skip link, header, footer.
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/500.css';
+import '@fontsource/public-sans/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="theme-color" content="#F6F3EE" />
+    {site.hideFromSearch && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="cursor-view" aria-hidden="true"><span><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M3 14h21M15 5l9 9-9 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+
+    <script>
+      // Reveal sections once as they scroll into view (skipped if reduced motion is on).
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+
+      // Cursor effects: mouse/trackpad only, and off when reduced motion is on.
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (finePointer && !reduce) {
+        // 1. Trail of small coloured squares in the hero.
+        const hero = document.querySelector('[data-trail]');
+        if (hero) {
+          const colours = ['#F28C6B', '#F5C542', '#7C96F4', '#E86A97', '#3CC1AE', '#C7A6F2'];
+          const size = 16;
+          let last = null;
+          hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            const x = Math.floor((e.clientX - r.left) / size) * size;
+            const y = Math.floor((e.clientY - r.top) / size) * size;
+            const key = x + ',' + y;
+            if (key === last) return;
+            last = key;
+            const sq = document.createElement('span');
+            sq.className = 'trail-sq';
+            sq.style.left = x + 'px';
+            sq.style.top = y + 'px';
+            sq.style.background = colours[Math.floor(Math.random() * colours.length)];
+            hero.appendChild(sq);
+            sq.addEventListener('animationend', () => sq.remove());
+          });
+        }
+
+        // 2. Round "view" arrow that follows the cursor over project covers.
+        const dot = document.querySelector('.cursor-view');
+        if (dot) {
+          let tx = -100, ty = -100, cx = -100, cy = -100, raf = 0;
+          const tick = () => {
+            cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+            dot.style.transform = `translate3d(${cx - 32}px, ${cy - 32}px, 0)`;
+            raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(tick) : 0;
+          };
+          window.addEventListener('pointermove', (e) => {
+            tx = e.clientX; ty = e.clientY;
+            const over = e.target instanceof Element && e.target.closest('[data-cursor="view"]');
+            if (over && !dot.classList.contains('on')) { cx = tx; cy = ty; }
+            dot.classList.toggle('on', !!over);
+            if (!raf) raf = requestAnimationFrame(tick);
+          }, { passive: true });
+          document.addEventListener('pointerleave', () => dot.classList.remove('on'));
+        }
+      }
+
+      // Copy-email buttons.
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const value = btn.getAttribute('data-copy') || '';
+          const status = btn.parentElement?.querySelector('[data-copy-status]');
+          try {
+            await navigator.clipboard.writeText(value);
+            if (status) status.textContent = 'Copied';
+          } catch {
+            if (status) status.textContent = 'Press Ctrl+C to copy';
+          }
+          setTimeout(() => { if (status) status.textContent = ''; }, 2500);
+        });
+      });
+    </script>
+  </body>
+</html>

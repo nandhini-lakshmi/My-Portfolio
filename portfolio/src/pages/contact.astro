@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title={`Contact · ${site.name}`} description={`Contact ${site.name}, UI/UX designer, by email or LinkedIn.`}>
+  <div class="wrap page">
+    <p class="label">Contact</p>
+    <h1 class="h-hero">Get in touch</h1>
+    <p class="lead measure">The easiest way to reach me is by email. I'm happy to hear about design roles, projects and mentoring.</p>
+
+    <div class="email">
+      <a class="address" href={`mailto:${site.email}`}>{site.email}</a>
+      <span class="copy">
+        <button type="button" class="btn btn-secondary" data-copy={site.email}>Copy email</button>
+        <span class="label" data-copy-status role="status" aria-live="polite"></span>
+      </span>
+    </div>
+
+    <ul class="other">
+      <li><span class="label">LinkedIn</span><a class="link" href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/nandhini-lakshmi ↗</a></li>
+      <li><span class="label">Resume</span>
+        {site.resume
+          ? <a class="link" href={site.resume} target="_blank" rel="noopener">Open resume (PDF) ↗</a>
+          : <span class="soon">Coming soon</span>}
+      </li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: var(--s8); }
+  .h-hero { margin: 10px 0 var(--s5); }
+  .email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s7); }
+  .address { font-family: var(--serif); font-size: clamp(20px, 5.4vw, 52px); line-height: 1.15; text-decoration: none; overflow-wrap: anywhere; }
+  .address:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .copy { display: inline-flex; align-items: center; gap: var(--s3); }
+  .other { margin-top: var(--s8); max-width: 680px; border-top: 1px solid var(--rule); }
+  .other li { display: grid; grid-template-columns: 140px 1fr; gap: var(--s4); align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .soon { color: var(--muted); font-size: 15px; }
+  @media (max-width: 639px) { .other li { grid-template-columns: 1fr; gap: 4px; } }
+</style>

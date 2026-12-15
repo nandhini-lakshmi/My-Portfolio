@@ -1,0 +1,42 @@
+---
+import Cover from './Cover.astro';
+interface Props { project: any; }
+const { project: p } = Astro.props;
+const href = `/work/${p.slug}/`;
+---
+<article class="featured reveal">
+  <a class="cover-link" href={href} tabindex="-1" aria-hidden="true" data-cursor="view"><Cover project={p} /></a>
+  <div class="info">
+    <div>
+      <p class="meta">
+        <span class="swatch" style={`background:${p.tint}`} aria-hidden="true"></span>
+        <span class="label">{p.domain}</span>
+        <span class="label">{p.type}</span>
+        {p.role && <span class="label">{p.role}</span>}
+      </p>
+      <h3 class="h-project"><a href={href}>{p.name}</a></h3>
+    </div>
+    <div>
+      <p class="body">{p.summary}</p>
+      <a class="link more" href={href} aria-label={`View project: ${p.name}`}>View project →</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .featured { margin-bottom: var(--s9); }
+  .featured:last-child { margin-bottom: 0; }
+  .cover-link { display: block; text-decoration: none; }
+  .cover-link:hover :global(.cover) { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgba(31, 30, 28, 0.35); }
+  .cover-link:hover :global(.cover img) { transform: scale(1.03); }
+  .cover-link:hover :global(.cover .s1) { transform: translate(-6%, 8%) scale(1.06); }
+  .cover-link:hover :global(.cover .s2) { transform: translate(8%, -10%); }
+  .info { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s7); margin-top: 28px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .more { display: inline-block; margin-top: 14px; }
+  @media (max-width: 1023px) { .info { grid-template-columns: 1fr; gap: var(--s3); } }
+  @media (max-width: 639px) { .featured { margin-bottom: var(--s8); } .info { margin-top: 18px; } }
+</style>
