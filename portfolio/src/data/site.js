@@ -49,9 +49,8 @@ export const approach = {
   ],
 };
 
-// Skills & tools (shown on the About page; from the brief, each item pending confirmation).
-// Tools confirmed by Nandhini on 15 Dec 2026.
-export const tools = ['Figma', 'FigJam', 'Miro', 'Notion', 'Claude', 'ChatGPT', 'Codex', 'Google AI tools'];
+// Skills (shown on the Resume page; from the brief, each item pending confirmation).
+// Tools live in `resume.tools` below.
 export const expertise = [
   {
     group: 'UX',
@@ -87,7 +86,10 @@ export const mentoring = {
 };
 
 // About page (plain-voice draft based on the current portfolio; pending approval).
+// Layout follows the reference Nandhini shared (15 Dec 2026): intro, bio, interests, values.
 export const about = {
+  // Her own line from the old Framer site.
+  tagline: 'Curious by nature. Designer by choice. Mentor by passion.',
   intro: [
     "I'm Nandhini, a UI/UX designer. I came into design without a traditional design background, and most of what I know comes from real projects, client conversations, design reviews and working closely with product managers and developers.",
     "Over about two years I've designed new products, added features to existing ones and redesigned websites, in healthcare, Web3, agritech, enterprise, publishing and apparel.",
@@ -98,15 +100,83 @@ export const about = {
     'I follow new tools and technology, make visual content and keep learning from other designers.',
   mentoringShort:
     'Alongside project work I mentor college students and career switchers in UI/UX, from design basics to portfolios and interview preparation.',
-  // Experience timeline, from her LinkedIn (pasted 15 Dec 2026). Titles, companies and dates only.
-  // She left Sparkout and BlockchainX (same venture) in July 2026; LinkedIn still says Present.
-  timeline: [
-    { period: 'Sep 2026 – Present', role: 'UI/UX Designer and Trainer', org: 'Vision Bitz', current: true },
-    { period: 'Apr 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'Sparkout Tech Solutions' },
-    { period: 'Jan 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'BlockchainX' },
-    { period: 'Jan 2025 – Jul 2026', role: 'Volunteer mentor', org: 'Codespot Academy' },
-    { period: 'Nov 2024 – Apr 2025', role: 'UI/UX Design Intern', org: 'Sparkout Tech Solutions' },
-    { period: 'Jul 2024 – Oct 2024', role: 'Trainee', org: 'Sparkout Tech Solutions' },
+  // "What I'm into right now" (from "Beyond design" on her old site; draft).
+  interests: ['AI tools', 'Emerging technology', 'Design systems', 'Design trends', 'Visual content', 'Mentoring'],
+  // Values: the words she used on her old site. The one-line descriptions are drafts for her to check.
+  values: [
+    { title: 'Curiosity', text: "I want to know how people think and why something works, or doesn't, before I change it." },
+    { title: 'Empathy', text: 'I try to see the product from the side of the person using it, not only from the brief.' },
+    { title: 'Collaboration', text: 'Good work comes from talking early and often with product managers, developers and clients.' },
+    { title: 'Continuous learning', text: 'Every project, review and mentoring session teaches me something I take into the next one.' },
+  ],
+};
+
+// Resume page (/resume). Titles, companies and dates are confirmed from her LinkedIn (15 Dec 2026).
+// She left Sparkout and BlockchainX (same venture) in July 2026; LinkedIn still says Present.
+// The bullet points are PLACEHOLDERS until she sends her own. While a role has
+// `placeholder: true`, the page shows a small "Sample text" tag on it. Replace the
+// points, then delete the `placeholder: true` line.
+export const resume = {
+  experience: [
+    {
+      period: 'Sep 2026 – Present', role: 'UI/UX Designer and Trainer', org: 'Vision Bitz', current: true,
+      placeholder: true,
+      points: [
+        'Sample point: design work for web and mobile products.',
+        'Sample point: train new designers in UI/UX basics and Figma.',
+        'Sample point: work with the team on design reviews and handoff.',
+      ],
+    },
+    {
+      period: 'Apr 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
+      placeholder: true,
+      points: [
+        'Sample point: designed client products from research to developer handoff.',
+        'Sample point: built and maintained design systems.',
+        'Sample point: worked with product managers, developers and clients through review rounds.',
+      ],
+    },
+    {
+      period: 'Jan 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'BlockchainX', location: 'Coimbatore',
+      placeholder: true,
+      points: [
+        'Sample point: designed Web3 product interfaces.',
+        'Sample point: adapted product flows to the company’s visual language.',
+      ],
+    },
+    {
+      period: 'Jan 2025 – Jul 2026', role: 'Volunteer mentor', org: 'Codespot Academy',
+      placeholder: true,
+      points: ['Sample point: mentored students in UI/UX basics and portfolios.'],
+    },
+    {
+      period: 'Nov 2024 – Apr 2025', role: 'UI/UX Design Intern', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
+      placeholder: true,
+      points: ['Sample point: supported designers on wireframes, UI screens and audits.'],
+    },
+    {
+      period: 'Jul 2024 – Oct 2024', role: 'Trainee', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
+      placeholder: true,
+      points: ['Sample point: learned the team’s design process and tools.'],
+    },
+  ],
+  // Tools (confirmed 15 Dec 2026). The "use" notes are drafts for her to check.
+  tools: [
+    { name: 'Figma', use: 'UI design, prototypes and design systems' },
+    { name: 'FigJam', use: 'User flows and brainstorming' },
+    { name: 'Miro', use: 'Workshops and journey mapping' },
+    { name: 'Notion', use: 'Notes and documentation' },
+    { name: 'Claude', use: 'Research, ideation and writing' },
+    { name: 'ChatGPT', use: 'Research, ideation and writing' },
+    { name: 'Codex', use: 'Quick prototypes' },
+    { name: 'Google AI tools', use: 'Research and visual exploration' },
+  ],
+  // Approved to show on 15 Dec 2026. Wording from her old site, in the plain voice.
+  recognition: [
+    {
+      title: 'Best Performer, Q1 2026',
+      text: 'Recognised for delivering high-quality work, taking ownership of projects, working across teams, and contributing through mentoring and creative initiatives.',
+    },
   ],
 };
 

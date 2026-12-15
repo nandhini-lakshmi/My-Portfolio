@@ -19,9 +19,7 @@ import { projects, featuredProjects } from '../data/projects.js';
       <p class="lead measure intro">{hero.lead}</p>
       <div class="btns">
         <a class="btn btn-primary" href="#work">See my work</a>
-        {site.resume
-          ? <a class="btn btn-secondary" href={site.resume} target="_blank" rel="noopener">Resume</a>
-          : <span class="btn btn-secondary" aria-disabled="true">Resume (soon)</span>}
+        <a class="btn btn-secondary" href="/resume/">Resume</a>
       </div>
     </div>
   </section>

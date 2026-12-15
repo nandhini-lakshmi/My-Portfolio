@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import ResumeButton from '../components/ResumeButton.astro';
+import { site, hero, resume, expertise } from '../data/site.js';
+---
+<Base title={`Resume · ${site.name}`} description={`Resume of ${site.name}, UI/UX designer: experience, tools, skills and recognition.`}>
+  <div class="wrap resume">
+    <!-- Intro -->
+    <p class="label">Resume</p>
+    <h1 class="h-hero">{site.name}</h1>
+    <p class="lead measure intro">{hero.lead}</p>
+    <div class="btns">
+      <ResumeButton />
+      <a class="btn btn-secondary" href="/contact/">Get in touch</a>
+    </div>
+
+    <!-- Experience -->
+    <section class="section" aria-labelledby="exp-title">
+      <div class="section-head reveal">
+        <h2 id="exp-title" class="h-section">Experience</h2>
+      </div>
+      <ol class="jobs">
+        {resume.experience.map((j, i) => (
+          <li class="job reveal">
+            <div class="meta">
+              <span class="label period"><span class={`dot d${i % 6}`} aria-hidden="true"></span>{j.period}</span>
+              {j.location && <span class="label">{j.location}</span>}
+            </div>
+            <div>
+              <h3 class="role">{j.role}</h3>
+              <p class="org">
+                {j.org}
+                {j.current && <span class="tag tag-accent">Current</span>}
+                {j.placeholder && <span class="tag sample" title="Placeholder text, to be replaced">Sample text</span>}
+              </p>
+              {j.points?.length > 0 && (
+                <ul class="points">{j.points.map((p) => <li class="body">{p}</li>)}</ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" aria-labelledby="tools-title">
+      <div class="section-head reveal">
+        <h2 id="tools-title" class="h-section">Tools I work with</h2>
+      </div>
+      <ul class="tools reveal">
+        {resume.tools.map((t, n) => (
+          <li>
+            <span class={`sq c${n % 6}`} aria-hidden="true"></span>
+            <span class="tool">{t.name}</span>
+            <span class="body use">{t.use}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" aria-labelledby="skills-title">
+      <div class="section-head reveal">
+        <h2 id="skills-title" class="h-section">Skills</h2>
+      </div>
+      <div class="groups reveal">
+        {expertise.map((g) => (
+          <div>
+            <h3 class="label">{g.group}</h3>
+            <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Recognition -->
+    {resume.recognition.length > 0 && (
+      <section class="section" aria-labelledby="rec-title">
+        <div class="section-head reveal">
+          <h2 id="rec-title" class="h-section">Recognition</h2>
+        </div>
+        <ul class="recognition reveal">
+          {resume.recognition.map((r) => (
+            <li>
+              <h3>{r.title}</h3>
+              <p class="body">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Next -->
+    <section class="section reveal" aria-label="More">
+      <div class="more">
+        <p class="body">Want the full story behind the work?</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="/#work">See my work</a>
+          <a class="btn btn-secondary" href="/about/">About me</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .resume { padding-top: var(--s8); }
+  .h-hero { margin-top: 10px; }
+  .intro { margin-top: var(--s5); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+  .job { display: grid; grid-template-columns: 240px 1fr; gap: var(--s5); padding: var(--s6) 0; border-bottom: 1px solid var(--rule); }
+  .job:first-child { padding-top: 0; }
+  .meta { display: flex; flex-direction: column; gap: 6px; }
+  .period { display: inline-flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .d0 { background: #F28C6B; } .d1 { background: #3B2A7A; } .d2 { background: #3CC1AE; }
+  .d3 { background: #F5C542; } .d4 { background: #7C96F4; } .d5 { background: #E86A97; }
+  .meta .label + .label { padding-left: 20px; }
+  .role { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; }
+  .org { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; color: var(--ink-2); }
+  .sample { border-style: dashed; }
+  .points { margin-top: var(--s4); max-width: 720px; }
+  .points li { position: relative; padding-left: 22px; }
+  .points li + li { margin-top: 6px; }
+  .points li::before { content: ''; position: absolute; left: 2px; top: 0.75em; width: 8px; height: 1px; background: var(--muted); }
+
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s7); }
+  .tools li { display: grid; grid-template-columns: 14px 150px 1fr; gap: var(--s4); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .sq { width: 12px; height: 12px; border-radius: 3px; transform: translateY(1px); }
+  .c0 { background: #F28C6B; } .c1 { background: #F5C542; } .c2 { background: #7C96F4; }
+  .c3 { background: #E86A97; } .c4 { background: #3CC1AE; } .c5 { background: #C7A6F2; }
+  .tool { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
+  .use { font-size: 15px; }
+
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s7); }
+  .groups h3 { margin-bottom: var(--s3); }
+  .groups li { font-family: var(--serif); font-size: 22px; line-height: 1.3; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+
+  .recognition li { border-left: 3px solid #F5C542; padding: 4px 0 4px var(--s5); max-width: 720px; }
+  .recognition h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; margin-bottom: 6px; }
+
+  .more { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s4); border-top: 1px solid var(--ink); padding-top: var(--s5); }
+  .more .btns { margin-top: 0; }
+
+  @media (max-width: 1023px) {
+    .job { grid-template-columns: 1fr; gap: var(--s3); }
+    .meta { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+    .meta .label + .label { padding-left: 0; }
+    .tools { grid-template-columns: 1fr; }
+    .groups { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 639px) {
+    .role, .recognition h3 { font-size: 22px; }
+    .tools li { grid-template-columns: 14px 1fr; gap: 2px var(--s3); }
+    .use { grid-column: 2; }
+    .groups { grid-template-columns: 1fr; gap: var(--s6); }
+  }
+</style>

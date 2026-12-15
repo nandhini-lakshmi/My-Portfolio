@@ -1,0 +1,9 @@
+---
+// "Download resume" button. Links to the PDF once `site.resume` is set in data/site.js;
+// until then it shows a disabled "(soon)" button.
+import { site } from '../data/site.js';
+const { variant = 'primary' } = Astro.props;
+---
+{site.resume
+  ? <a class={`btn btn-${variant}`} href={site.resume} download>Download resume <span aria-hidden="true">↓</span><span class="visually-hidden">(PDF)</span></a>
+  : <span class={`btn btn-${variant}`} aria-disabled="true">Download resume (soon)</span>}
