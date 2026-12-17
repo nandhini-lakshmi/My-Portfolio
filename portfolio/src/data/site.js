@@ -161,15 +161,17 @@ export const resume = {
     },
   ],
   // Tools (confirmed 15 Dec 2026). The "use" notes are drafts for her to check.
+  // icon: a logo name from the simple-icons package (see pages/resume.astro). Tools without
+  // a logo there show their initials instead. bg/fg: the icon tile's colours.
   tools: [
-    { name: 'Figma', use: 'UI design, prototypes and design systems' },
-    { name: 'FigJam', use: 'User flows and brainstorming' },
-    { name: 'Miro', use: 'Workshops and journey mapping' },
-    { name: 'Notion', use: 'Notes and documentation' },
-    { name: 'Claude', use: 'Research, ideation and writing' },
-    { name: 'ChatGPT', use: 'Research, ideation and writing' },
-    { name: 'Codex', use: 'Quick prototypes' },
-    { name: 'Google AI tools', use: 'Research and visual exploration' },
+    { name: 'Figma', use: 'UI design, prototypes, design systems', icon: 'siFigma', bg: '#1E1E1E', fg: '#FFFFFF' },
+    { name: 'FigJam', use: 'User flows, brainstorming', initials: 'FJ', bg: '#9747FF', fg: '#FFFFFF' },
+    { name: 'Miro', use: 'Workshops, journey mapping', icon: 'siMiro', bg: '#FFD02F', fg: '#050038' },
+    { name: 'Notion', use: 'Notes, documentation', icon: 'siNotion', bg: '#FFFFFF', fg: '#000000' },
+    { name: 'Claude', use: 'Research, ideation, writing', icon: 'siClaude', bg: '#FFFFFF', fg: '#D97757' },
+    { name: 'ChatGPT', use: 'Research, ideation, writing', initials: 'GPT', bg: '#10A37F', fg: '#FFFFFF' },
+    { name: 'Codex', use: 'Quick prototypes', initials: '</>', bg: '#111111', fg: '#FFFFFF' },
+    { name: 'Google AI tools', use: 'Research, visual exploration', icon: 'siGooglegemini', bg: '#FFFFFF', fg: '#4285F4' },
   ],
   // Approved to show on 15 Dec 2026. Wording from her old site, in the plain voice.
   recognition: [
