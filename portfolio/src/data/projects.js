@@ -163,9 +163,9 @@ export const projects = [
     seoDescription: 'Gift a Bottle, Phase 3 feature work on a Web3 gifting platform. UX/UI design by Nandhini Lakshmi.',
   },
   {
-    slug: 'robotics-fleet-platform',
+    slug: 'robot-fleet-management',
     number: '06',
-    name: 'Robotics Fleet Platform',
+    name: 'Robot Fleet Management',
     domain: 'AgriTech',
     type: 'Product enhancements + website',
     featured: true,

@@ -3,13 +3,17 @@
    Change a value here and it updates everywhere.
    ───────────────────────────────────────────── */
 :root {
-  /* Colour: option 1, warm neutral + ink blue */
-  --bg: #f6f3ee;
-  --tint: #e8e2d7;
+  /* Colour: ink blue on a cool grey background (chosen by Nandhini, 19 Dec 2026). */
+  --bg: #f7f7f8;
+  --tint: #ececef;
+  --rule: #e2e2e6;
+  --surface: #eeeef1;   /* cards, chips, placeholders */
+  --surface-2: #e6e6ea; /* card hover */
+  --dash: #c6c6cc;      /* dashed borders */
   --ink: #1f1e1c;
   --ink-2: #3b3935;
   --muted: #625e57;
-  --rule: #ddd8cf;
+  --ink-soft: #8a8780;  /* second, lighter part of two-tone headings */
   --accent: #2f4b6e;
   --accent-hover: #223a57;
 
@@ -94,6 +98,8 @@ ul { list-style: none; }
   font-family: var(--serif); font-weight: 500;
   font-size: 36px; line-height: 1.15; letter-spacing: -0.01em;
 }
+/* Two-tone headings: wrap the second part in <span class="soft">. Headings use Title Case. */
+.soft { color: var(--ink-soft); }
 .lead { font-size: 20px; line-height: 1.6; color: var(--ink-2); }
 .body { color: var(--ink-2); }
 .measure { max-width: 680px; }

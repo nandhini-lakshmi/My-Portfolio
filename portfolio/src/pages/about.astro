@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ResumeButton from '../components/ResumeButton.astro';
-import { site, about, mentoring, approach } from '../data/site.js';
+import InterestThumb from '../components/InterestThumb.astro';
+import { site, about, mentoring } from '../data/site.js';
 ---
-<Base title={`About · ${site.name}`} description={`About ${site.name}, UI/UX designer: background, interests, values and how I work.`}>
+<Base title={`About · ${site.name}`} description={`About ${site.name}, UI/UX designer: background, interests and values.`}>
   <div class="wrap about">
     <!-- Intro -->
     <p class="label">About</p>
@@ -23,7 +24,7 @@ import { site, about, mentoring, approach } from '../data/site.js';
             : <div class="photo placeholder" aria-hidden="true"><span>Photo</span></div>}
         </div>
         <div class="text">
-          <h2 id="bio-title" class="h-section">Hi, I'm Nandhini. A UI/UX designer who likes knowing why things work.</h2>
+          <h2 id="bio-title" class="h-section">Hi, I'm Nandhini. <span class="soft">A UI/UX Designer Who Likes Knowing Why Things Work.</span></h2>
           {about.intro.map((p, i) => <p class={i === 0 ? 'lead' : 'body'}>{p}</p>)}
           <p class="body">{about.howIWork}</p>
           <p class="body">{about.beyond}</p>
@@ -34,17 +35,24 @@ import { site, about, mentoring, approach } from '../data/site.js';
     <!-- Interests -->
     <section class="section" aria-labelledby="into-title">
       <div class="section-head reveal">
-        <h2 id="into-title" class="h-section">What I'm into right now</h2>
+        <h2 id="into-title" class="h-section">What I'm Into <span class="soft">Right Now</span></h2>
       </div>
-      <ul class="chips reveal">
-        {about.interests.map((t, n) => <li class={`chip c${n % 6}`}>{t}</li>)}
+      <ul class="interests reveal">
+        {about.interests.map((t) => (
+          <li>
+            {t.image
+              ? <img class="photo-thumb" src={t.image} alt="" width="64" height="48" loading="lazy" />
+              : <InterestThumb name={t.thumb} />}
+            <span>{t.label}</span>
+          </li>
+        ))}
       </ul>
     </section>
 
     <!-- Values -->
     <section class="section" aria-labelledby="values-title">
       <div class="section-head reveal">
-        <h2 id="values-title" class="h-section">The values behind my work</h2>
+        <h2 id="values-title" class="h-section">The Values <span class="soft">Behind My Work</span></h2>
       </div>
       <ul class="values reveal">
         {about.values.map((v, i) => (
@@ -57,40 +65,13 @@ import { site, about, mentoring, approach } from '../data/site.js';
       </ul>
     </section>
 
-    <!-- Design approach -->
-    <section class="section" aria-labelledby="approach-title">
-      <div class="section-head reveal">
-        <h2 id="approach-title" class="h-section">Design approach</h2>
-        <span class="label">How I usually work</span>
-      </div>
-      <ol class="steps reveal">
-        {approach.steps.map((s, i) => (
-          <li>
-            <span class="label">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{s.title}</h3>
-            <p class="body">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="caption reveal">{approach.caption}</p>
-    </section>
 
     <!-- Pointers -->
     <section class="section reveal" aria-label="More">
       <div class="more">
-        <div>
-          <p class="label">Mentorship</p>
-          <p class="body">{about.mentoringShort} {mentoring.count}</p>
-          <a class="link" href="/mentorship/">More about my mentoring →</a>
-        </div>
-        <div>
-          <p class="label">Next</p>
-          <p class="body">Experience, tools and skills are on my resume page.</p>
-          <div class="btns">
-            <a class="btn btn-primary" href="/#work">See my work</a>
-            <a class="btn btn-secondary" href="/resume/">View resume</a>
-          </div>
-        </div>
+        <p class="label">Mentorship</p>
+        <p class="body">{about.mentoringShort} {mentoring.count}</p>
+        <a class="link" href="/mentorship/">More about my mentoring →</a>
       </div>
     </section>
   </div>
@@ -105,7 +86,7 @@ import { site, about, mentoring, approach } from '../data/site.js';
   .grid { display: grid; grid-template-columns: 4fr 8fr; gap: var(--s7); border-top: 1px solid var(--ink); padding-top: var(--s7); }
   .photo { width: 100%; max-width: 240px; aspect-ratio: 1; border-radius: var(--r-md); object-fit: cover; }
   .placeholder {
-    border: 1px dashed #b9b2a6; background: #efeae2;
+    border: 1px dashed var(--dash); background: var(--surface);
     display: flex; align-items: center; justify-content: center;
     font: 400 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   }
@@ -113,37 +94,33 @@ import { site, about, mentoring, approach } from '../data/site.js';
   .text h2 { margin-bottom: var(--s5); }
   .text p + p { margin-top: var(--s4); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
-  .chip { font-size: 17px; line-height: 1; padding: 12px 20px; border-radius: var(--r-pill); color: #1f1e1c; transition: transform var(--t-fast) var(--ease); }
-  .chip:hover { transform: translateY(-2px) rotate(-2deg); }
-  .c0 { background: #F28C6B; } .c1 { background: #F5C542; } .c2 { background: #7C96F4; }
-  .c3 { background: #E86A97; } .c4 { background: #3CC1AE; } .c5 { background: #C7A6F2; }
+  .interests { display: flex; flex-wrap: wrap; gap: 16px 18px; }
+  .interests li {
+    display: flex; align-items: center; gap: 18px;
+    padding: 8px 22px 8px 8px; border-radius: 16px; background: var(--surface);
+    font-size: 18px; line-height: 1.2; color: var(--ink);
+    transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  .interests li:hover { transform: translateY(-2px); background: var(--surface-2); }
+  .photo-thumb { width: 64px; height: 48px; border-radius: 9px; object-fit: cover; }
 
   .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
   .values li { border-top: 1px solid var(--rule); padding-top: var(--s4); }
-  .values h3, .steps h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 10px 0 6px; }
+  .values h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 10px 0 6px; }
   .values .body { font-size: 16px; line-height: 1.6; }
 
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s5); }
-  .steps li { border-top: 1px solid var(--rule); padding-top: var(--s4); }
-  .steps h3 { font-size: 22px; }
-  .steps .body { font-size: 15px; line-height: 1.6; }
-  .caption { margin-top: var(--s6); color: var(--muted); font-size: 15px; max-width: 680px; }
 
-  .more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); border-top: 1px solid var(--ink); padding-top: var(--s5); }
+  .more { border-top: 1px solid var(--ink); padding-top: var(--s5); max-width: 760px; }
   .more .label, .more .body { margin-bottom: var(--s3); }
-  .more .btns { margin-top: 0; }
 
   @media (max-width: 1023px) {
     .grid { grid-template-columns: 1fr; } .photo { max-width: 160px; }
     .values { grid-template-columns: 1fr 1fr; }
-    .steps { grid-template-columns: repeat(3, 1fr); }
-    .more { grid-template-columns: 1fr; }
   }
   @media (max-width: 639px) {
     .tagline { font-size: 21px; }
     .values { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; gap: var(--s4); }
-    .chip { font-size: 15px; padding: 10px 16px; }
+    .interests { gap: 10px; }
+    .interests li { font-size: 15px; gap: 12px; padding-right: 16px; }
   }
 </style>

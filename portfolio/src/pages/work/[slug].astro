@@ -13,12 +13,11 @@ const { project: p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
 
+// Duration and Team are kept in projects.js but not shown (her choice, 19 Dec 2026).
 const facts = [
   ['Role', p.role],
   ['Domain', p.domain],
   ['Type', p.type],
-  ['Duration', p.duration],
-  ['Team', p.team],
   ['Status', p.status],
 ].filter(([, v]) => v);
 
@@ -63,7 +62,7 @@ const button =
 
       {p.contributions.length > 0 && (
         <section aria-labelledby="work-title">
-          <h2 id="work-title" class="label">What I worked on</h2>
+          <h2 id="work-title" class="label">What I Worked On</h2>
           <ul class="contrib body">{p.contributions.map((c) => <li>{c}</li>)}</ul>
         </section>
       )}

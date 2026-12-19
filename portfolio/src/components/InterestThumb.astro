@@ -1,0 +1,69 @@
+---
+// Small illustrated thumbnails for the "What I'm Into Right Now" chips on the About page.
+// To use a real photo instead, put it in /public/images/interests/ and set `image` on that
+// interest in data/site.js; the photo then replaces the drawing.
+const { name } = Astro.props;
+---
+<svg class="thumb" viewBox="0 0 64 48" aria-hidden="true">
+  {name === 'ai' && (<>
+    <rect width="64" height="48" fill="#1F1E1C" />
+    <path d="M30 9 33.8 20.2 45 24 33.8 27.8 30 39 26.2 27.8 15 24 26.2 20.2Z" fill="#F28C6B" />
+    <path d="M47 7 48.6 11.4 53 13 48.6 14.6 47 19 45.4 14.6 41 13 45.4 11.4Z" fill="#F5C542" />
+    <circle cx="48" cy="35" r="2" fill="#7C96F4" />
+  </>)}
+  {name === 'tech' && (<>
+    <rect width="64" height="48" fill="#DDE4FD" />
+    <path d="M26 9v5M32 9v5M38 9v5M26 34v5M32 34v5M38 34v5M17 18h5M17 24h5M17 30h5M42 18h5M42 24h5M42 30h5" stroke="#3B2A7A" stroke-width="2" stroke-linecap="round" />
+    <rect x="22" y="14" width="20" height="20" rx="3" fill="#3B2A7A" />
+    <rect x="27" y="19" width="10" height="10" rx="2" fill="#7C96F4" />
+  </>)}
+  {name === 'systems' && (<>
+    <rect width="64" height="48" fill="#FFF1CC" />
+    <rect x="9" y="9" width="13" height="13" rx="3" fill="#F28C6B" />
+    <rect x="25.5" y="9" width="13" height="13" rx="3" fill="#7C96F4" />
+    <rect x="42" y="9" width="13" height="13" rx="3" fill="#3CC1AE" />
+    <rect x="9" y="26" width="29.5" height="13" rx="6.5" fill="#1F1E1C" />
+    <circle cx="48.5" cy="32.5" r="6.5" fill="#E86A97" />
+  </>)}
+  {name === 'trends' && (<>
+    <rect width="64" height="48" fill="#FCE1EA" />
+    <path d="M8 39h48" stroke="#1F1E1C" stroke-opacity=".25" stroke-width="1.5" />
+    <polyline points="9,35 20,27 30,30 42,17 55,11" fill="none" stroke="#E86A97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="20" cy="27" r="3" fill="#1F1E1C" /><circle cx="42" cy="17" r="3" fill="#1F1E1C" /><circle cx="55" cy="11" r="3.5" fill="#F5C542" />
+  </>)}
+  {name === 'visual' && (<>
+    <rect width="64" height="48" fill="#F5C542" />
+    <circle cx="22" cy="25" r="11" fill="#F28C6B" />
+    <rect x="27" y="22" width="14" height="14" rx="2" fill="#FFFFFF" transform="rotate(-12 34 29)" />
+    <path d="M45 10 56 32H34Z" fill="#3B2A7A" />
+  </>)}
+  {name === 'mentoring' && (<>
+    <rect width="64" height="48" fill="#D5F2EE" />
+    <path d="M14 9h22a8 8 0 0 1 0 16H22l-6 5v-5.3A8 8 0 0 1 14 9Z" fill="#3CC1AE" />
+    <path d="M30 22h20a8 8 0 0 1 0 16h-1v5l-6-5H30a8 8 0 0 1 0-16Z" fill="#1F1E1C" />
+    <circle cx="33" cy="30" r="1.6" fill="#fff" /><circle cx="40" cy="30" r="1.6" fill="#fff" /><circle cx="47" cy="30" r="1.6" fill="#fff" />
+  </>)}
+  {name === 'photography' && (<>
+    <rect width="64" height="48" fill="#E9DEFB" />
+    <rect x="22" y="11" width="11" height="6" rx="2" fill="#1F1E1C" />
+    <rect x="13" y="15" width="38" height="24" rx="5" fill="#1F1E1C" />
+    <circle cx="32" cy="27" r="8.5" fill="#C7A6F2" />
+    <circle cx="32" cy="27" r="4.5" fill="#1F1E1C" />
+    <circle cx="30.5" cy="25.5" r="1.3" fill="#fff" />
+    <circle cx="45" cy="20" r="1.8" fill="#F5C542" />
+  </>)}
+  {name === 'crochet' && (<>
+    <rect width="64" height="48" fill="#FDE3D9" />
+    <path d="M39 33c6 5 12 6 18 3" fill="none" stroke="#F28C6B" stroke-width="2.2" stroke-linecap="round" />
+    <circle cx="27" cy="25" r="13" fill="#F28C6B" />
+    <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round">
+      <path d="M15.5 20c6 6 15 7 23 1" /><path d="M14.5 27c7 6 17 6 25-1" /><path d="M21 13.5c6 6 8 16 3 24" /><path d="M29 12.3c4 7 4 17-1 25.5" />
+    </g>
+    <path d="M42 9.5 53 41" stroke="#3B2A7A" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M42 9.5c-2.6.2-3.4 3-1.4 4.2" fill="none" stroke="#3B2A7A" stroke-width="2.2" stroke-linecap="round" />
+  </>)}
+</svg>
+
+<style>
+  .thumb { display: block; width: 64px; height: 48px; border-radius: 9px; flex: none; }
+</style>

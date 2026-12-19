@@ -1,35 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, mentoring } from '../data/site.js';
+const statTints = ['#FDE3D9', '#DDE4FD', '#D5F2EE'];
+const statDots = ['#F28C6B', '#7C96F4', '#3CC1AE'];
+const accents = ['#F28C6B', '#7C96F4', '#3CC1AE', '#F5C542'];
 ---
 <Base title={`Mentorship · ${site.name}`} description={`UI/UX mentoring by ${site.name} for college students and career switchers.`}>
-  <div class="wrap page">
-    <p class="label">Mentorship</p>
-    <h1 class="h-hero">Mentoring and knowledge sharing</h1>
-
-    <div class="mentor">
-      <div>
+  <!-- Hero -->
+  <section class="hero" data-trail>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="label">Mentorship</p>
+        <h1 class="h-hero">{mentoring.headline} <span class="soft">{mentoring.headlineSoft}</span></h1>
         <p class="lead">{mentoring.intro}</p>
-        <p class="label count">{mentoring.count}</p>
-      </div>
-      <div>
-        <h2 class="label">Who I mentor</h2>
-        <div class="aud">
-          {mentoring.audiences.map((a) => (
-            <div><h3>{a.title}</h3><p class="body">{a.text}</p></div>
-          ))}
+        <div class="btns">
+          <a class="btn btn-primary" href="/contact/">Get in touch</a>
+          <a class="btn btn-secondary" href="#teach-title">What I teach</a>
         </div>
-        <h2 class="label how">How I approach it</h2>
-        <p class="body">{mentoring.approach}</p>
       </div>
+      <ul class="stats" aria-label="Mentoring in numbers">
+        {mentoring.stats.map((s, i) => (
+          <li style={`background:${statTints[i % 3]}`}>
+            <span class="stat-dot" style={`background:${statDots[i % 3]}`} aria-hidden="true"></span>
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
+  </section>
 
-    <section class="section" aria-labelledby="areas-title">
+  <div class="wrap">
+    <!-- Who -->
+    <section class="section first" aria-labelledby="who-title">
       <div class="section-head reveal">
-        <h2 id="areas-title" class="h-section">What I mentor</h2>
+        <h2 id="who-title" class="h-section">Who I <span class="soft">Mentor</span></h2>
       </div>
-      <ul class="areas reveal">
-        {mentoring.areas.map((a, i) => (
+      <ul class="audiences reveal">
+        {mentoring.audiences.map((a, i) => (
           <li>
             <span class="label">{String(i + 1).padStart(2, '0')}</span>
             <h3>{a.title}</h3>
@@ -39,29 +47,123 @@ import { site, mentoring } from '../data/site.js';
       </ul>
     </section>
 
-    <section class="section reveal" aria-label="Get in touch">
-      <div class="cta">
-        <p class="lead">Looking for a mentor? I’d be glad to hear from you.</p>
-        <a class="btn btn-primary" href="/contact/">Get in touch</a>
+    <!-- How -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-head reveal">
+        <h2 id="how-title" class="h-section">How I Work <span class="soft">With Learners</span></h2>
       </div>
+      <ol class="steps reveal">
+        {mentoring.steps.map((s, i) => (
+          <li>
+            <span class="step-num" style={`background:${accents[i % 4]}`}>{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p class="body">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
+
+    <!-- What -->
+    <section class="section" aria-labelledby="teach-title">
+      <div class="section-head reveal">
+        <h2 id="teach-title" class="h-section">What I <span class="soft">Teach</span></h2>
+      </div>
+      <ul class="areas reveal">
+        {mentoring.areas.map((a, i) => (
+          <li style={`--accent-bar:${accents[i % 4]}`}>
+            <h3>{a.title}</h3>
+            <p class="body">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Where -->
+    <section class="section" aria-labelledby="where-title">
+      <div class="section-head reveal">
+        <h2 id="where-title" class="h-section">Where I've <span class="soft">Mentored</span></h2>
+      </div>
+      <ul class="where reveal">
+        {mentoring.where.map((w) => (
+          <li>
+            <div>
+              <h3>{w.org}</h3>
+              <p class="label">{w.note}</p>
+            </div>
+            <p class="body">{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
   </div>
 </Base>
 
 <style>
-  .page { padding-top: var(--s8); }
-  .h-hero { margin-top: 10px; max-width: 900px; }
-  .mentor { display: grid; grid-template-columns: 6fr 6fr; gap: var(--s7); margin-top: var(--s8); }
-  .count { margin-top: var(--s5); color: var(--accent); }
-  .mentor h2 { margin-bottom: var(--s3); }
-  .how { margin-top: var(--s6); }
-  .aud { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
-  .aud h3, .areas h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; margin-bottom: 6px; }
-  .aud .body, .areas .body { font-size: 15px; line-height: 1.6; }
-  .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
-  .areas li { background: #efeae2; border-radius: var(--r-md); padding: var(--s5); }
-  .areas .label { display: block; margin-bottom: var(--s3); }
-  .cta { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: var(--s5); }
-  @media (max-width: 1023px) { .mentor { grid-template-columns: 1fr; } .areas { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 639px) { .aud, .areas { grid-template-columns: 1fr; } }
+  /* Hero */
+  .hero { padding: var(--s8) 0 var(--s7); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s8); align-items: center; }
+  .h-hero { margin: 10px 0 var(--s5); font-size: 58px; }
+  @media (max-width: 639px) { .h-hero { font-size: 38px; } }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+
+  .stats { display: grid; gap: var(--s4); }
+  .stats li {
+    position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--s5);
+    padding: var(--s5) var(--s6); border-radius: 22px;
+  }
+  .stats li:nth-child(2) { margin-left: var(--s6); }
+  .stats li:nth-child(3) { margin-left: var(--s3); }
+  .stat-dot { position: absolute; top: 14px; right: 16px; width: 10px; height: 10px; border-radius: 50%; }
+  .stat-value { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--ink); min-width: 2.4ch; }
+  .stat-label { font-size: 16px; line-height: 1.4; color: var(--ink-2); max-width: 22ch; }
+
+  .first { padding-top: var(--s9); }
+
+  /* Who */
+  .audiences { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+  .audiences li { background: var(--surface); border-radius: 22px; padding: var(--s6); }
+  .audiences h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.2; margin: var(--s3) 0 var(--s2); }
+
+  /* How */
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); counter-reset: none; }
+  .steps li { border-top: 1px solid var(--rule); padding-top: var(--s5); }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    font: 500 15px/1 var(--sans); color: var(--ink);
+  }
+  .steps h3, .areas h3, .where h3 { font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.25; margin: var(--s4) 0 6px; }
+  .steps .body, .areas .body { font-size: 16px; line-height: 1.6; }
+
+  /* What */
+  .areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
+  .areas li { position: relative; background: var(--surface); border-radius: 18px; padding: var(--s6) var(--s5) var(--s5); overflow: hidden; }
+  .areas li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--accent-bar); }
+  .areas h3 { margin-top: 0; }
+
+  /* Where */
+  .where li { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s6); padding: var(--s5) 0; border-bottom: 1px solid var(--rule); }
+  .where li:first-child { padding-top: 0; }
+  .where h3 { margin: 0 0 6px; }
+  .where .body { max-width: 640px; }
+
+
+  @media (max-width: 1023px) {
+    .hero-grid { grid-template-columns: 1fr; gap: var(--s7); }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stats li { grid-template-columns: 1fr; gap: var(--s2); margin-left: 0 !important; padding: var(--s5); }
+    .stat-value { font-size: 44px; }
+    .steps, .areas { grid-template-columns: 1fr 1fr; }
+    .where li { grid-template-columns: 1fr; gap: var(--s3); }
+  }
+  @media (max-width: 639px) {
+    .hero { padding-top: var(--s7); }
+    .stats { grid-template-columns: 1fr; }
+    .stats li { grid-template-columns: auto 1fr; gap: var(--s4); }
+    .stat-value { font-size: 40px; }
+    .audiences, .steps, .areas { grid-template-columns: 1fr; }
+    .audiences li { padding: var(--s5); }
+    .audiences h3 { font-size: 25px; }
+  }
 </style>

@@ -21,6 +21,7 @@ export const site = {
   // Change to false when you're ready to launch publicly (and delete public/robots.txt).
   hideFromSearch: true,
 
+
   seo: {
     title: 'Nandhini Lakshmi · UI/UX Designer',
     description:
@@ -28,25 +29,12 @@ export const site = {
   },
 };
 
-// Hero text (approved 15 Dec 2026).
+// Hero text (approved 15 Dec 2026). Headline in two tones (19 Dec 2026): headline + headlineSoft.
 export const hero = {
-  headline: "Hi, I'm Nandhini, a UI/UX designer.",
+  headline: "Hi, I'm Nandhini,",
+  headlineSoft: 'a UI/UX Designer.',
   lead:
     "I'm naturally curious and like understanding how people think, why things work and how they can be better. For about two years I've been designing web and mobile products in healthcare, Web3, agritech and more, and mentoring people who are new to design.",
-};
-
-// Design approach (draft wording; pending approval).
-export const approach = {
-  caption:
-    "Not every project goes through every step. A redesign starts with what's already there; a new product starts with the brief.",
-  steps: [
-    { title: 'Understand', text: 'What the business needs and what is being asked for.' },
-    { title: 'Research', text: 'Competitors, the existing product and UI audits.' },
-    { title: 'Define', text: 'User journeys and how the information is organised.' },
-    { title: 'Design', text: 'Wireframes, UI, design systems and prototypes.' },
-    { title: 'Review and refine', text: 'Design reviews, variations and feedback rounds.' },
-    { title: 'Handoff', text: 'Files and specs that developers can build from.' },
-  ],
 };
 
 // Skills (shown on the Resume page; from the brief, each item pending confirmation).
@@ -66,22 +54,47 @@ export const expertise = [
   },
 ];
 
-// Mentoring (based on the current portfolio; plain-voice draft, pending approval).
+// Mentoring page (rebuilt 19 Dec 2026). Everything here comes from her old site and her
+// LinkedIn (CodeSpot and Vision Bitz entries); nothing is added.
 export const mentoring = {
+  headline: 'Helping Aspiring Designers',
+  headlineSoft: 'Turn Learning Into Real‑World Skills', // non-breaking hyphen keeps "Real‑World" on one line
   intro:
     'I mentor college students and people switching careers into UI/UX. I came into design without a traditional design background, so I remember where it gets confusing, and I try to explain things simply and practically.',
   count: '20+ designers mentored so far.',
-  approach:
-    'I start by understanding what each person already knows and what they want to do next. Before getting into tools, I explain why design decisions matter, using everyday examples.',
+  stats: [
+    { value: '20+', label: 'Learners guided' },
+    { value: '16', label: 'Interns mentored' },
+    { value: '3–6', label: 'Month project-based programmes' },
+  ],
   audiences: [
-    { title: 'College students', text: 'Preparing for internships, placements, portfolios and final-year UI/UX projects.' },
-    { title: 'Career switchers', text: 'Building design basics, practical skills and a portfolio they can show.' },
+    { title: 'College Students', text: 'Preparing for internships, placements, portfolios and final-year UI/UX projects.' },
+    { title: 'Career Switchers', text: 'Building design basics, practical skills and a portfolio they can show.' },
+  ],
+  // "How I mentor": her approach from the old site, plus the session format from LinkedIn.
+  steps: [
+    { title: 'Understand the Learner', text: 'I start with what each person already knows, their goals and what they want to do next.' },
+    { title: 'Why Before How', text: 'Before getting into tools, I explain why design decisions matter, using everyday examples.' },
+    { title: 'Learn by Doing', text: 'Project-based learning, with one-on-one and group sessions shaped around each learner.' },
+    { title: 'Review and Feedback', text: 'I review assignments and give design feedback, so learners build confidence.' },
   ],
   areas: [
-    { title: 'UX design', text: 'Design thinking, user research, information architecture, user flows, wireframing and UX audits.' },
-    { title: 'UI design', text: 'Visual hierarchy, typography, colour, layout, responsive design and design systems.' },
-    { title: 'Figma and AI tools', text: 'Auto Layout, components, variants, variables, prototyping and AI-assisted workflows.' },
-    { title: 'Portfolio and career', text: 'Case studies, portfolio and resume reviews, and interview preparation.' },
+    { title: 'UX Design', text: 'Design thinking, user research, information architecture, user flows, wireframing and UX audits.' },
+    { title: 'UI Design', text: 'Visual hierarchy, typography, colour, layout, responsive design and design systems.' },
+    { title: 'Figma and AI Tools', text: 'Auto Layout, components, variants, variables, prototyping and AI-assisted workflows.' },
+    { title: 'Portfolio and Career', text: 'Case studies, portfolio and resume reviews, and interview preparation.' },
+  ],
+  where: [
+    {
+      org: 'CodeSpot Academy',
+      note: "Sparkout's learning initiative",
+      text: 'Mentored 16 interns through project-based learning over 3–6 months, and guided 20+ learners on UI/UX basics, Figma, design thinking, portfolios and case studies.',
+    },
+    {
+      org: 'Vision Bitz Techno Solutions',
+      note: 'Pencil Bitz Group of Companies · Current',
+      text: 'Training and mentoring design interns through practical work, and running UI/UX workshops and guest lectures.',
+    },
   ],
 };
 
@@ -101,77 +114,145 @@ export const about = {
   mentoringShort:
     'Alongside project work I mentor college students and career switchers in UI/UX, from design basics to portfolios and interview preparation.',
   // "What I'm into right now" (from "Beyond design" on her old site; draft).
-  interests: ['AI tools', 'Emerging technology', 'Design systems', 'Design trends', 'Visual content', 'Mentoring'],
+  // thumb: the drawing in components/InterestThumb.astro. Crocheting and photography added 19 Dec 2026.
+  interests: [
+    { label: 'AI tools', thumb: 'ai' },
+    { label: 'Emerging technology', thumb: 'tech' },
+    { label: 'Design systems', thumb: 'systems' },
+    { label: 'Design trends', thumb: 'trends' },
+    { label: 'Visual content', thumb: 'visual' },
+    { label: 'Mentoring', thumb: 'mentoring' },
+    { label: 'Photography', thumb: 'photography' },
+    { label: 'Crocheting', thumb: 'crochet' },
+  ],
   // Values: the words she used on her old site. The one-line descriptions are drafts for her to check.
   values: [
     { title: 'Curiosity', text: "I want to know how people think and why something works, or doesn't, before I change it." },
     { title: 'Empathy', text: 'I try to see the product from the side of the person using it, not only from the brief.' },
     { title: 'Collaboration', text: 'Good work comes from talking early and often with product managers, developers and clients.' },
-    { title: 'Continuous learning', text: 'Every project, review and mentoring session teaches me something I take into the next one.' },
+    { title: 'Continuous Learning', text: 'Every project, review and mentoring session teaches me something I take into the next one.' },
   ],
 };
 
-// Resume page (/resume). Titles, companies and dates are confirmed from her LinkedIn (15 Dec 2026).
-// She left Sparkout and BlockchainX (same venture) in July 2026; LinkedIn still says Present.
-// The bullet points are PLACEHOLDERS until she sends her own. While a role has
-// `placeholder: true`, the page shows a small "Sample text" tag on it. Replace the
-// points, then delete the `placeholder: true` line.
+// Resume page (/resume).
+// Experience confirmed by Nandhini on 19 Dec 2026: company entries with nested roles.
+// Text is from her LinkedIn, lightly tidied; nothing added. Dates are exactly as she confirmed.
+// Each role's own `period` is kept here as a record but no longer shown (her choice, 19 Dec 2026):
+// the page shows only the company's overall dates.
+// She left Sparkout and BlockchainX (sister concerns) in July 2026; LinkedIn still says Present.
+// CodeSpot mentoring sits inside the Sparkout entry as an initiative, not a separate job.
 export const resume = {
   experience: [
     {
-      period: 'Sep 2026 – Present', role: 'UI/UX Designer and Trainer', org: 'Vision Bitz', current: true,
-      placeholder: true,
-      points: [
-        'Sample point: design work for web and mobile products.',
-        'Sample point: train new designers in UI/UX basics and Figma.',
-        'Sample point: work with the team on design reviews and handoff.',
+      org: 'Vision Bitz Techno Solutions',
+      descriptor: 'Pencil Bitz Group of Companies',
+      period: 'Sep 2026 – Present',
+      current: true,
+      roles: [
+        {
+          title: 'UI/UX Designer & Trainer',
+          period: 'Sep 2026 – Present',
+          type: 'Full-time',
+          points: [
+            "Redesigned and revamped the group's internal websites, including its publication websites and job portal.",
+            'Worked on client website projects, such as school websites and a clothing business website, using Claude and Figma.',
+            "Created marketing creatives for school projects and the company's internal marketing needs.",
+            'Conducted UI/UX workshops and guest lectures, introducing design concepts and practical workflows.',
+            'Trained and mentored design interns through practical work.',
+          ],
+        },
       ],
     },
     {
-      period: 'Apr 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
-      placeholder: true,
-      points: [
-        'Sample point: designed client products from research to developer handoff.',
-        'Sample point: built and maintained design systems.',
-        'Sample point: worked with product managers, developers and clients through review rounds.',
+      org: 'Sparkout Tech Solutions Inc.',
+      period: 'Jul 2024 – Jul 2026',
+      location: 'Coimbatore, Tamil Nadu · On-site',
+      // Newest role first; the page draws them as a connected progression.
+      roles: [
+        {
+          title: 'Junior UI/UX Designer',
+          period: 'Apr 2025 – Jul 2026',
+          type: 'Full-time',
+          summary: 'Designed digital products across healthcare, fintech, wellness and enterprise, combining research, user-centred thinking and visual design.',
+          points: [
+            'Designed responsive web and mobile interfaces, from wireframes to high-fidelity prototypes, in Figma and FigJam.',
+            'Ran competitor analysis, UX research, user flows and UI audits, and made usability improvements.',
+            'Worked with product managers, developers, QA and clients to turn business requirements into user-centred designs.',
+            'Built reusable UI components and design systems, and supported developer handoff.',
+            'Created marketing assets: landing pages, presentations, whitepapers, business proposals, infographics and social media creatives.',
+            'Used AI tools to speed up ideation, content creation and design work.',
+            'Recognised as Best Performer (Q1 2026), and appreciated by clients for design quality, collaboration and on-time delivery.',
+          ],
+        },
+        {
+          title: 'UI/UX Design Intern',
+          period: 'Nov 2024 – Apr 2025',
+          type: 'Internship',
+          summary: 'Worked on live client projects alongside senior designers.',
+          points: [
+            'Designed marketing and branding assets for websites, blogs, pitch decks, documentation, brochures and digital campaigns.',
+            'Created wireframes, high-fidelity UI screens and reusable components for product work.',
+            'Learned design systems, product thinking and real-world workflows from senior designers.',
+            'Contributed to client deliverables across several business domains.',
+          ],
+        },
+        {
+          title: 'UI/UX Design Trainee',
+          period: 'Jul 2024 – Oct 2024',
+          type: 'Full-time',
+          summary: 'Started my UI/UX journey with design fundamentals, user-centred thinking and industry-standard tools.',
+          points: [
+            'Learned UX principles, visual design, wireframing, prototyping and Figma.',
+            'Solved real-world design problems through guided assignments and internal projects.',
+            'Observed senior designers and saw end-to-end product design workflows.',
+          ],
+        },
       ],
+      initiative: {
+        label: 'Mentoring initiative',
+        title: 'Volunteer Mentor, CodeSpot Academy',
+        period: 'Jan 2025 – Jul 2026',
+        note: "Run under CodeSpot Foundation, Sparkout's learning initiative.",
+        summary: 'Mentored aspiring UI/UX designers, college students and career switchers through structured learning programmes.',
+        points: [
+          'Mentored 16 interns through project-based learning over 3–6 months.',
+          'Guided 20+ learners on UI/UX basics, Figma, design thinking, portfolio building and case studies.',
+          "Ran one-on-one and group mentoring sessions shaped around each learner's goals.",
+          'Reviewed assignments and gave design feedback, helping learners build confidence and move into UI/UX careers.',
+        ],
+      },
     },
     {
-      period: 'Jan 2025 – Jul 2026', role: 'Junior UI/UX Designer', org: 'BlockchainX', location: 'Coimbatore',
-      placeholder: true,
-      points: [
-        'Sample point: designed Web3 product interfaces.',
-        'Sample point: adapted product flows to the company’s visual language.',
+      org: 'BlockchainX',
+      descriptor: 'Sister concern of Sparkout Tech Solutions',
+      period: 'Jun 2025 – Jul 2026',
+      location: 'Coimbatore, Tamil Nadu · On-site',
+      roles: [
+        {
+          title: 'Junior UI/UX Designer',
+          period: 'Jun 2025 – Jul 2026',
+          type: 'Full-time',
+          summary: 'Designed for Web3, blockchain, fintech and tokenization products, working with cross-functional teams to simplify complex workflows.',
+          points: [
+            'Designed dashboards, payment flows, wallet experiences and tokenization platforms.',
+            'Ran competitor analysis, user flows and UI audits to improve blockchain applications.',
+            'Worked directly with clients to gather requirements, present designs and iterate on feedback.',
+            'Worked on branding, design systems and responsive, production-ready UI.',
+          ],
+        },
       ],
-    },
-    {
-      period: 'Jan 2025 – Jul 2026', role: 'Volunteer mentor', org: 'Codespot Academy',
-      placeholder: true,
-      points: ['Sample point: mentored students in UI/UX basics and portfolios.'],
-    },
-    {
-      period: 'Nov 2024 – Apr 2025', role: 'UI/UX Design Intern', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
-      placeholder: true,
-      points: ['Sample point: supported designers on wireframes, UI screens and audits.'],
-    },
-    {
-      period: 'Jul 2024 – Oct 2024', role: 'Trainee', org: 'Sparkout Tech Solutions', location: 'Coimbatore',
-      placeholder: true,
-      points: ['Sample point: learned the team’s design process and tools.'],
     },
   ],
-  // Tools (confirmed 15 Dec 2026). The "use" notes are drafts for her to check.
-  // icon: a logo name from the simple-icons package (see pages/resume.astro). Tools without
-  // a logo there show their initials instead. bg/fg: the icon tile's colours.
+  // Tools (updated 19 Dec 2026: these six only). The "use" notes are drafts for her to check.
+  // logo: a file in src/assets/logos/ (official logos; Claude, ChatGPT, Codex and Perplexity from
+  // the MIT-licensed @lobehub/icons set, Miro from the simple-icons set). bg: the icon tile's colour.
   tools: [
-    { name: 'Figma', use: 'UI design, prototypes, design systems', icon: 'siFigma', bg: '#1E1E1E', fg: '#FFFFFF' },
-    { name: 'FigJam', use: 'User flows, brainstorming', initials: 'FJ', bg: '#9747FF', fg: '#FFFFFF' },
-    { name: 'Miro', use: 'Workshops, journey mapping', icon: 'siMiro', bg: '#FFD02F', fg: '#050038' },
-    { name: 'Notion', use: 'Notes, documentation', icon: 'siNotion', bg: '#FFFFFF', fg: '#000000' },
-    { name: 'Claude', use: 'Research, ideation, writing', icon: 'siClaude', bg: '#FFFFFF', fg: '#D97757' },
-    { name: 'ChatGPT', use: 'Research, ideation, writing', initials: 'GPT', bg: '#10A37F', fg: '#FFFFFF' },
-    { name: 'Codex', use: 'Quick prototypes', initials: '</>', bg: '#111111', fg: '#FFFFFF' },
-    { name: 'Google AI tools', use: 'Research, visual exploration', icon: 'siGooglegemini', bg: '#FFFFFF', fg: '#4285F4' },
+    { name: 'Figma', use: 'UI design, prototypes, design systems', logo: 'figma', bg: '#1E1E1E' },
+    { name: 'Miro', use: 'Workshops, journey mapping', logo: 'miro', bg: '#FFD02F' },
+    { name: 'Claude', use: 'Research, ideation, writing', logo: 'claude', bg: '#FFFFFF' },
+    { name: 'ChatGPT', use: 'Research, ideation, writing', logo: 'chatgpt', bg: '#FFFFFF' },
+    { name: 'Codex', use: 'Quick prototypes', logo: 'codex', bg: '#FFFFFF' },
+    { name: 'Perplexity', use: 'Search', logo: 'perplexity', bg: '#13343B' },
   ],
   // Approved to show on 15 Dec 2026. Wording from her old site, in the plain voice.
   recognition: [

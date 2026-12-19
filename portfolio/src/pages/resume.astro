@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import ResumeButton from '../components/ResumeButton.astro';
-import * as icons from 'simple-icons';
+// Official tool logos, stored as SVG files in src/assets/logos/ and inlined at build time.
+const logoFiles = import.meta.glob('../assets/logos/*.svg', { query: '?raw', import: 'default', eager: true });
+const logos = Object.fromEntries(
+  Object.entries(logoFiles).map(([path, svg]) => [path.split('/').pop().replace('.svg', ''), svg])
+);
 import { site, hero, resume, expertise } from '../data/site.js';
 // One flat list of skills, like the reference layout (groups are kept in site.js).
 const skills = [...new Set(expertise.flatMap((g) => g.items))];
@@ -23,21 +27,41 @@ const skills = [...new Set(expertise.flatMap((g) => g.items))];
         <h2 id="exp-title" class="h-section">Experience</h2>
       </div>
       <ol class="jobs">
-        {resume.experience.map((j, i) => (
+        {resume.experience.map((c, i) => (
           <li class="job reveal">
             <div class="meta">
-              <span class="label period"><span class={`dot d${i % 6}`} aria-hidden="true"></span>{j.period}</span>
-              {j.location && <span class="label">{j.location}</span>}
+              <span class="label period"><span class={`dot d${i % 6}`} aria-hidden="true"></span>{c.period}</span>
+              {c.location && <span class="label">{c.location}</span>}
+              {c.roles.length > 1 && <span class="label">{c.roles.length} roles</span>}
             </div>
             <div>
-              <h3 class="role">{j.role}</h3>
-              <p class="org">
-                {j.org}
-                {j.current && <span class="tag tag-accent">Current</span>}
-                {j.placeholder && <span class="tag sample" title="Placeholder text, to be replaced">Sample text</span>}
-              </p>
-              {j.points?.length > 0 && (
-                <ul class="points">{j.points.map((p) => <li class="body">{p}</li>)}</ul>
+              <h3 class="company">
+                {c.org}
+                {c.current && <span class="tag tag-accent">Current</span>}
+              </h3>
+              {c.descriptor && <p class="descriptor">{c.descriptor}</p>}
+
+              <ol class={c.roles.length > 1 ? 'roles progression' : 'roles'}>
+                {c.roles.map((r) => (
+                  <li class="role-item">
+                    <h4 class="role">{r.title}</h4>
+                    {r.type && <p class="label role-meta">{r.type}</p>}
+                    {r.summary && <p class="body summary">{r.summary}</p>}
+                    {r.points?.length > 0 && (
+                      <ul class="points">{r.points.map((p) => <li class="body">{p}</li>)}</ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+
+              {c.initiative && (
+                <div class="initiative">
+                  <span class="tag">{c.initiative.label}</span>
+                  <h4 class="role">{c.initiative.title}</h4>
+                  {c.initiative.note && <p class="note">{c.initiative.note}</p>}
+                  {c.initiative.summary && <p class="body summary">{c.initiative.summary}</p>}
+                  <ul class="points">{c.initiative.points.map((p) => <li class="body">{p}</li>)}</ul>
+                </div>
               )}
             </div>
           </li>
@@ -48,20 +72,13 @@ const skills = [...new Set(expertise.flatMap((g) => g.items))];
     <!-- Tools -->
     <section class="section" aria-labelledby="tools-title">
       <div class="section-head reveal">
-        <h2 id="tools-title" class="h-section">Tools <span class="soft">powering my work</span></h2>
+        <h2 id="tools-title" class="h-section">Tools <span class="soft">Powering My Work</span></h2>
       </div>
       <ul class="tools reveal">
         {resume.tools.map((t) => {
-          const logo = t.icon && icons[t.icon];
           return (
             <li class="tool-card">
-              <span class="tile" style={`background:${t.bg};color:${t.fg}`} aria-hidden="true">
-                {t.icon === 'siFigma'
-                  ? <svg viewBox="0 0 38 57" width="20" height="30"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
-                  : logo
-                  ? <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d={logo.path} /></svg>
-                  : <span class="initials">{t.initials}</span>}
-              </span>
+              <span class={`tile logo-${t.logo}`} style={`background:${t.bg}`} aria-hidden="true" set:html={logos[t.logo]} />
               <span class="tool-text">
                 <span class="tool">{t.name}</span>
                 <span class="use">{t.use}</span>
@@ -126,36 +143,58 @@ const skills = [...new Set(expertise.flatMap((g) => g.items))];
   .d0 { background: #F28C6B; } .d1 { background: #3B2A7A; } .d2 { background: #3CC1AE; }
   .d3 { background: #F5C542; } .d4 { background: #7C96F4; } .d5 { background: #E86A97; }
   .meta .label + .label { padding-left: 20px; }
-  .role { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.25; }
-  .org { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; color: var(--ink-2); }
-  .sample { border-style: dashed; }
-  .points { margin-top: var(--s4); max-width: 720px; }
+  .company { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.2; }
+  .descriptor { margin-top: 4px; color: var(--muted); font-size: 16px; }
+
+  /* Roles: a single role sits plainly; several roles are joined by a line to show progression. */
+  .roles { list-style: none; margin-top: var(--s5); }
+  .role-item + .role-item { margin-top: var(--s6); }
+  .progression .role-item { position: relative; padding-left: 28px; }
+  .progression .role-item::before {
+    content: ''; position: absolute; left: 0; top: 9px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--ink-2);
+  }
+  .progression .role-item:first-child::before { background: var(--ink-2); }
+  .progression .role-item:not(:last-child)::after {
+    content: ''; position: absolute; left: 5px; top: 24px; bottom: calc(-1 * var(--s6) + 4px); width: 1px; background: var(--rule);
+  }
+  .role { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.3; }
+  .role-meta { margin-top: 4px; }
+  .summary { margin-top: var(--s3); max-width: 720px; }
+
+  .initiative { margin-top: var(--s6); padding: var(--s5); border: 1px dashed var(--dash); border-radius: var(--r-md); background: var(--surface); max-width: 760px; }
+  .initiative .role { margin-top: var(--s3); }
+  .note { margin-top: 6px; font-size: 15px; color: var(--muted); }
+
+  .points { margin-top: var(--s3); max-width: 720px; }
   .points li { position: relative; padding-left: 22px; }
   .points li + li { margin-top: 6px; }
   .points li::before { content: ''; position: absolute; left: 2px; top: 0.75em; width: 8px; height: 1px; background: var(--muted); }
 
-  .soft { color: var(--muted); }
 
   .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
   .tool-card {
     display: flex; align-items: center; gap: var(--s4);
-    background: #ece7de; border-radius: 22px; padding: 14px 18px 14px 14px;
+    background: var(--surface); border-radius: 22px; padding: 14px 18px 14px 14px;
     transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
   }
-  .tool-card:hover { transform: translateY(-2px); background: #e6e0d5; }
+  .tool-card:hover { transform: translateY(-2px); background: var(--surface-2); }
   .tile {
-    flex: none; width: 60px; height: 60px; border-radius: 15px;
+    flex: none; width: 60px; height: 60px; border-radius: 15px; color: #000;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 1px 2px rgb(31 30 28 / 0.12), inset 0 0 0 1px rgb(31 30 28 / 0.06);
   }
-  .initials { font: 600 16px/1 var(--sans); letter-spacing: -0.01em; }
+  .tile :global(svg) { width: 32px; height: 32px; }
+  .logo-figma :global(svg) { width: 22px; }
+  .logo-miro :global(svg) { width: 30px; height: 30px; }
+  .logo-codex :global(svg) { width: 40px; height: 40px; }
   .tool-text { display: flex; flex-direction: column; min-width: 0; }
   .tool { font: 500 20px/1.3 var(--sans); color: var(--ink); }
   .use { font-size: 16px; line-height: 1.4; color: var(--muted); }
 
   .skills { display: flex; flex-wrap: wrap; gap: 14px 16px; }
   .skills li {
-    background: #ece7de; border-radius: 14px; padding: 14px 22px;
+    background: var(--surface); border-radius: 14px; padding: 14px 22px;
     font-size: 17px; line-height: 1.2; color: var(--ink);
   }
 
@@ -172,10 +211,15 @@ const skills = [...new Set(expertise.flatMap((g) => g.items))];
     .tools { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 639px) {
-    .role, .recognition h3 { font-size: 22px; }
+    .company, .recognition h3 { font-size: 23px; }
+    .role { font-size: 20px; }
+    .progression .role-item { padding-left: 22px; }
+    .initiative { padding: var(--s4); }
     .tools { grid-template-columns: 1fr; gap: var(--s3); }
     .tile { width: 52px; height: 52px; border-radius: 13px; }
-    .tile svg { width: 26px; height: 26px; }
+    .tile :global(svg) { width: 28px; height: 28px; }
+    .logo-figma :global(svg) { width: 19px; }
+    .logo-codex :global(svg) { width: 34px; height: 34px; }
     .tool { font-size: 18px; }
     .use { font-size: 15px; }
     .skills { gap: 10px; }

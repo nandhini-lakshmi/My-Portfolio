@@ -15,7 +15,7 @@ import { projects, featuredProjects } from '../data/projects.js';
           : <div class="photo placeholder" aria-hidden="true"><span>Photo</span></div>}
         <span class="label">{site.role}</span>
       </div>
-      <h1 class="h-hero">{hero.headline}</h1>
+      <h1 class="h-hero">{hero.headline} <span class="soft">{hero.headlineSoft}</span></h1>
       <p class="lead measure intro">{hero.lead}</p>
       <div class="btns">
         <a class="btn btn-primary" href="#work">See my work</a>
@@ -39,7 +39,7 @@ import { projects, featuredProjects } from '../data/projects.js';
   <section id="work" class="section" aria-labelledby="featured-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="featured-title" class="h-section">Selected works</h2>
+        <h2 id="featured-title" class="h-section">Selected <span class="soft">Works</span></h2>
         <span class="label">{featuredProjects.length} projects</span>
       </div>
       {featuredProjects.map((p) => <FeaturedProject project={p} />)}
@@ -50,7 +50,7 @@ import { projects, featuredProjects } from '../data/projects.js';
   <section id="all-projects" class="section" aria-labelledby="all-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="all-title" class="h-section">All projects</h2>
+        <h2 id="all-title" class="h-section">All <span class="soft">Projects</span></h2>
         <span class="label">{projects.length} projects</span>
       </div>
       <ul class="reveal">
@@ -65,7 +65,7 @@ import { projects, featuredProjects } from '../data/projects.js';
   .who { display: flex; align-items: center; gap: var(--s4); margin-bottom: 28px; }
   .photo { width: 72px; height: 72px; border-radius: var(--r-md); object-fit: cover; }
   .placeholder {
-    border: 1px dashed #b9b2a6; background: #efeae2;
+    border: 1px dashed var(--dash); background: var(--surface);
     display: flex; align-items: center; justify-content: center;
     font: 400 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
   }
